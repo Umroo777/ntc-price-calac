@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTC Pricing Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .page-section {
+            display: none;
+            transition: all 0.5s ease-in-out;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .page-section.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .sub-section {
+            display: none;
+            transition: all 0.5s ease-in-out;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .sub-section.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card-container input[type="radio"] {
+            display: none;
+        }
+
+        .card-container input[type="radio"]+label {
+            display: block;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border-width: 2px;
+            border-color: #d1d5db;
+        }
+
+        .card-container input[type="radio"]:checked+label {
+            border-color: #06b6d4;
+            background-color: #f0f9ff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10 w-full max-w-4xl mx-auto border border-gray-200">
+        <div class="text-center mb-8">
+            <!-- NTC Logo -->
+            <img src="https://placehold.co/150x150/f0f9ff/0f172a?text=NTC+Logo+Placeholder" alt="NTC Logo"
+                class="mx-auto h-24 mb-4">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800">NTC Pricing Calculator</h1>
+            <p class="text-gray-500 mt-2 text-lg font-light">Estimate your annual costs for NTC services.</p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-wrap justify-center mb-8 gap-4">
+            <button id="emailServicesBtn" onclick="toggleSection('email-services-section')"
+                class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-300 shadow-lg text-sm sm:text-base">
+                Email Services
+            </button>
+            <button id="vdsServicesBtn" onclick="toggleSection('vds-services-section')"
+                class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300 shadow-lg text-sm sm:text-base">
+                VDS Services
+            </button>
+            <button id="checkoutBtn" onclick="toggleSection('checkout-section')"
+                class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 shadow-lg text-sm sm:text-base">
+                Review & Checkout
+            </button>
+        </div>
+
+        <!-- Email Services Section -->
+        <div id="email-services-section" class="page-section">
+            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 mb-8 shadow-inner">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Email Services</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Web-Spaced Services -->
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-600 mb-2">Web-Spaced Charges (per year)</h3>
+                        <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                            <input type="radio" name="webSpaced" id="ws-50" value="50" onchange="calculateCost()">
+                            <label for="ws-50"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">50 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 240/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-100" value="100" onchange="calculateCost()">
+                            <label for="ws-100"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">100 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 475/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-200" value="200" onchange="calculateCost()">
+                            <label for="ws-200"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">200 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 850/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-500" value="500" onchange="calculateCost()">
+                            <label for="ws-500"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">500 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 1,720/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-1000" value="1000" onchange="calculateCost()">
+                            <label for="ws-1000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">1000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 2,900/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-2000" value="2000" onchange="calculateCost()">
+                            <label for="ws-2000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">2000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 4,300/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-3000" value="3000" onchange="calculateCost()">
+                            <label for="ws-3000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">3000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 5,830/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-4000" value="4000" onchange="calculateCost()">
+                            <label for="ws-4000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">4000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 8,105/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-5000" value="5000" onchange="calculateCost()">
+                            <label for="ws-5000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">5000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 12,245/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-6000" value="6000" onchange="calculateCost()">
+                            <label for="ws-6000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">6000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 15,360/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-8000" value="8000" onchange="calculateCost()">
+                            <label for="ws-8000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">8000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 15,300/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-10000" value="10000" onchange="calculateCost()">
+                            <label for="ws-10000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">10000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 17,300/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-20000" value="20000" onchange="calculateCost()">
+                            <label for="ws-20000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">20000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 35,800/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-32000" value="32000" onchange="calculateCost()">
+                            <label for="ws-32000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">32000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 57,300/yr</span>
+                            </label>
+                            <input type="radio" name="webSpaced" id="ws-50000" value="50000" onchange="calculateCost()">
+                            <label for="ws-50000"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">50000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 83,600/yr</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Bulk Space -->
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-600 mb-2">Bulk Space per Domain (MB)</h3>
+                        <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                            <input type="radio" name="bulkSpace" id="bs-100k" value="100000" onchange="calculateCost()">
+                            <label for="bs-100k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">100,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 17,915/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-150k" value="150000" onchange="calculateCost()">
+                            <label for="bs-150k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">150,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 26,870/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-200k" value="200000" onchange="calculateCost()">
+                            <label for="bs-200k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">200,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 35,830/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-250k" value="250000" onchange="calculateCost()">
+                            <label for="bs-250k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">250,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 44,790/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-300k" value="300000" onchange="calculateCost()">
+                            <label for="bs-300k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">300,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 53,750/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-350k" value="350000" onchange="calculateCost()">
+                            <label for="bs-350k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">350,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 62,705/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-400k" value="400000" onchange="calculateCost()">
+                            <label for="bs-400k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">400,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 71,665/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-500k" value="500000" onchange="calculateCost()">
+                            <label for="bs-500k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">500,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 89,580/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-550k" value="550000" onchange="calculateCost()">
+                            <label for="bs-550k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">550,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 98,535/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-580k" value="580000" onchange="calculateCost()">
+                            <label for="bs-580k"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">580,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 103,915/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-1M" value="1000000" onchange="calculateCost()">
+                            <label for="bs-1M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">1,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 179,160/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-2M" value="2000000" onchange="calculateCost()">
+                            <label for="bs-2M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">2,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 358,320/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-3M" value="3000000" onchange="calculateCost()">
+                            <label for="bs-3M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">3,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 537,480/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-4M" value="4000000" onchange="calculateCost()">
+                            <label for="bs-4M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">4,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 716,635/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-5M" value="5000000" onchange="calculateCost()">
+                            <label for="bs-5M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">5,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 895,795/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-6M" value="6000000" onchange="calculateCost()">
+                            <label for="bs-6M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">6,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 1,074,955/yr</span>
+                            </label>
+                            <input type="radio" name="bulkSpace" id="bs-8M" value="8000000" onchange="calculateCost()">
+                            <label for="bs-8M"
+                                class="p-4 rounded-lg bg-white shadow-sm hover:border-cyan-500 text-center">
+                                <span class="block text-sm font-semibold text-gray-800">8,000,000 MB</span>
+                                <span class="block text-xs text-gray-500">Rs. 1,433,270/yr</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-t border-gray-300 my-6">
+
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Network Edition</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="licenseOneTime" onchange="calculateCost()"
+                            class="rounded-md h-5 w-5 text-cyan-600 focus:ring-cyan-500 border-gray-300">
+                        <label for="licenseOneTime" class="ml-2 text-lg text-gray-700">Licence Charges (One Time) - Rs.
+                            5,200</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="licensePerYear" onchange="calculateCost()"
+                            class="rounded-md h-5 w-5 text-cyan-600 focus:ring-cyan-500 border-gray-300">
+                        <label for="licensePerYear" class="ml-2 text-lg text-gray-700">Licence Charges (per year) - Rs.
+                            1,500</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="bg-teal-50 p-6 rounded-2xl border border-teal-200 shadow-lg">
+                <h2 class="text-2xl font-bold text-teal-700 mb-4 text-center">Email Services Cost Breakdown</h2>
+                <div id="email-cost-breakdown" class="space-y-2 text-gray-800">
+                    <!-- Breakdown items will be inserted here by JavaScript -->
+                </div>
+                <hr class="border-t-2 border-teal-300 my-4">
+                <div class="flex justify-between items-center text-xl font-bold">
+                    <span>Email Services Subtotal:</span>
+                    <span id="emailSubtotalCost" class="text-teal-800">Rs. 0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- VDS Services Section -->
+        <div id="vds-services-section" class="page-section">
+            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 mb-8 shadow-inner">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">Select a VDS Service</h2>
+                <p class="text-center text-sm text-gray-500 mb-6">Note: You can only select one type of VDS service at
+                    a time.</p>
+
+                <!-- New Checkbox for all VDS services -->
+                <div class="flex items-center mb-6 justify-center">
+                    <input type="checkbox" id="vdsMonitoring" onchange="calculateCost()"
+                        class="rounded-md h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                    <label for="vdsMonitoring" class="ml-2 text-lg text-gray-700 font-medium">Server Monitoring (per
+                        year) - Rs. 1,000</label>
+                </div>
+
+                <!-- Main VDS sub-navigation -->
+                <div id="vds-main-menu" class="sub-section active flex flex-wrap justify-center mb-8 gap-4">
+                    <button id="dedicatedVdsBtn" onclick="toggleVdsSubSection('dedicated-vds-section')"
+                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300 shadow-lg text-sm sm:text-base">
+                        Dedicated VDS Plans
+                    </button>
+                    <button id="linuxWebhostingBtn" onclick="toggleVdsSubSection('linux-webhosting-section')"
+                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 shadow-lg text-sm sm:text-base">
+                        Linux Shared Web Hosting
+                    </button>
+                    <button id="windowsWebhostingBtn" onclick="toggleVdsSubSection('windows-webhosting-section')"
+                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white font-semibold transition-all duration-300 bg-amber-600 hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-300 shadow-lg text-sm sm:text-base">
+                        Windows Shared Web Hosting
+                    </button>
+                </div>
+
+                <!-- Dedicated VDS Section -->
+                <div id="dedicated-vds-section" class="sub-section">
+                    <button onclick="toggleVdsSubSection('vds-main-menu')"
+                        class="px-3 py-1 mb-4 rounded-full text-sm text-gray-600 bg-gray-200 hover:bg-gray-300 transition-colors duration-200">
+                        &larr; Back to VDS Menu
+                    </button>
+                    <hr class="border-t border-gray-300 my-4">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-4">Dedicated VDS Plans</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- CPU/RAM Configuration -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-600 mb-2">Configuration</h3>
+                            <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                                <input type="radio" name="vdsConfig" id="vds-1" value="1" onchange="calculateCost()">
+                                <label for="vds-1"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">1 Core / 1 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 1,200/yr</span>
+                                </label>
+                                <input type="radio" name="vdsConfig" id="vds-2" value="2" onchange="calculateCost()">
+                                <label for="vds-2"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">2 Cores / 2 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 2,000/yr</span>
+                                </label>
+                                <input type="radio" name="vdsConfig" id="vds-4" value="4" onchange="calculateCost()">
+                                <label for="vds-4"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">4 Cores / 4 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 4,500/yr</span>
+                                </label>
+                                <input type="radio" name="vdsConfig" id="vds-8" value="8" onchange="calculateCost()">
+                                <label for="vds-8"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">8 Cores / 8 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 8,500/yr</span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Storage -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-600 mb-2">Storage (SSD)</h3>
+                            <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                                <input type="radio" name="vdsStorage" id="vds-s50" value="50"
+                                    onchange="calculateCost()">
+                                <label for="vds-s50"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">50 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 1,000/yr</span>
+                                </label>
+                                <input type="radio" name="vdsStorage" id="vds-s100" value="100"
+                                    onchange="calculateCost()">
+                                <label for="vds-s100"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">100 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 1,800/yr</span>
+                                </label>
+                                <input type="radio" name="vdsStorage" id="vds-s250" value="250"
+                                    onchange="calculateCost()">
+                                <label for="vds-s250"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">250 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 4,000/yr</span>
+                                </label>
+                                <input type="radio" name="vdsStorage" id="vds-s500" value="500"
+                                    onchange="calculateCost()">
+                                <label for="vds-s500"
+                                    class="p-4 rounded-lg bg-white shadow-sm hover:border-purple-500 text-center">
+                                    <span class="block text-sm font-semibold text-gray-800">500 GB</span>
+                                    <span class="block text-xs text-gray-500">Rs. 7,500/yr</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-t border-gray-300 my-6">
+
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-4">Add-ons</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="vdsBackup" onchange="calculateCost()"
+                                class="rounded-md h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="vdsBackup" class="ml-2 text-lg text-gray-700">Automated Daily Backups - Rs.
+                                500/yr</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="vdsSupport" onchange="calculateCost()"
+                                class="rounded-md h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="vdsSupport" class="ml-2 text-lg text-gray-700">24/7 Premium Support - Rs.
+                                1,000/yr</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linux Shared Web Hosting Section -->
+                <div id="linux-webhosting-section" class="sub-section">
+                    <button onclick="toggleVdsSubSection('vds-main-menu')"
+                        class="px-3 py-1 mb-4 rounded-full text-sm text-gray-600 bg-gray-200 hover:bg-gray-300 transition-colors duration-200">
+                        &larr; Back to VDS Menu
+                    </button>
+                    <hr class="border-t border-gray-300 my-4">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-4">Linux Shared Web Hosting</h2>
+                    <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <input type="radio" name="linuxHostingPlan" id="lh-100" value="100"
+                            onchange="calculateCost()">
+                        <label for="lh-100"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">100 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 3,000/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-200" value="200"
+                            onchange="calculateCost()">
+                        <label for="lh-200"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">200 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 4,800/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-400" value="400"
+                            onchange="calculateCost()">
+                        <label for="lh-400"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">400 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 7,700/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-600" value="600"
+                            onchange="calculateCost()">
+                        <label for="lh-600"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">600 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 9,200/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-800" value="800"
+                            onchange="calculateCost()">
+                        <label for="lh-800"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">800 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 11,000/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-1000" value="1000"
+                            onchange="calculateCost()">
+                        <label for="lh-1000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">1000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 12,500/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-2000" value="2000"
+                            onchange="calculateCost()">
+                        <label for="lh-2000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">2000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 22,400/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-4000" value="4000"
+                            onchange="calculateCost()">
+                        <label for="lh-4000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">4000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 40,300/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-6000" value="6000"
+                            onchange="calculateCost()">
+                        <label for="lh-6000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">6000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 54,500/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-8000" value="8000"
+                            onchange="calculateCost()">
+                        <label for="lh-8000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">8000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 65,300/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-10000" value="10000"
+                            onchange="calculateCost()">
+                        <label for="lh-10000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">10000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 77,500/yr</span>
+                        </label>
+                        <input type="radio" name="linuxHostingPlan" id="lh-20000" value="20000"
+                            onchange="calculateCost()">
+                        <label for="lh-20000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-green-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">20000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 147,300/yr</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Windows Shared Web Hosting Section -->
+                <div id="windows-webhosting-section" class="sub-section">
+                    <button onclick="toggleVdsSubSection('vds-main-menu')"
+                        class="px-3 py-1 mb-4 rounded-full text-sm text-gray-600 bg-gray-200 hover:bg-gray-300 transition-colors duration-200">
+                        &larr; Back to VDS Menu
+                    </button>
+                    <hr class="border-t border-gray-300 my-4">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-4">Windows Shared Web Hosting</h2>
+                    <div class="card-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <input type="radio" name="windowsHostingPlan" id="wh-50" value="50"
+                            onchange="calculateCost()">
+                        <label for="wh-50"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">50 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 2,000/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-100" value="100"
+                            onchange="calculateCost()">
+                        <label for="wh-100"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">100 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 3,200/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-200" value="200"
+                            onchange="calculateCost()">
+                        <label for="wh-200"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">200 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 5,200/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-300" value="300"
+                            onchange="calculateCost()">
+                        <label for="wh-300"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">300 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 6,200/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-400" value="400"
+                            onchange="calculateCost()">
+                        <label for="wh-400"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">400 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 6,500/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-500" value="500"
+                            onchange="calculateCost()">
+                        <label for="wh-500"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">500 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 7,400/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-600" value="600"
+                            onchange="calculateCost()">
+                        <label for="wh-600"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">600 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 8,000/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-700" value="700"
+                            onchange="calculateCost()">
+                        <label for="wh-700"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">700 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 8,400/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-800" value="800"
+                            onchange="calculateCost()">
+                        <label for="wh-800"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">800 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 9,000/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-900" value="900"
+                            onchange="calculateCost()">
+                        <label for="wh-900"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">900 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 9,800/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-1000" value="1000"
+                            onchange="calculateCost()">
+                        <label for="wh-1000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">1000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 10,200/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-2000" value="2000"
+                            onchange="calculateCost()">
+                        <label for="wh-2000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">2000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 18,500/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-3000" value="3000"
+                            onchange="calculateCost()">
+                        <label for="wh-3000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">3000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 26,300/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-4000" value="4000"
+                            onchange="calculateCost()">
+                        <label for="wh-4000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">4000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 33,300/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-5000" value="5000"
+                            onchange="calculateCost()">
+                        <label for="wh-5000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">5000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 40,000/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-10000" value="10000"
+                            onchange="calculateCost()">
+                        <label for="wh-10000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">10000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 75,000/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-15000" value="15000"
+                            onchange="calculateCost()">
+                        <label for="wh-15000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">15000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 106,900/yr</span>
+                        </label>
+                        <input type="radio" name="windowsHostingPlan" id="wh-20000" value="20000"
+                            onchange="calculateCost()">
+                        <label for="wh-20000"
+                            class="p-4 rounded-lg bg-white shadow-sm hover:border-amber-500 text-center">
+                            <span class="block text-sm font-semibold text-gray-800">20000 MB</span>
+                            <span class="block text-xs text-gray-500">Rs. 135,500/yr</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section for VDS -->
+            <div class="bg-teal-50 p-6 rounded-2xl border border-teal-200 shadow-lg">
+                <h2 class="text-2xl font-bold text-teal-700 mb-4 text-center">VDS Services Cost Breakdown</h2>
+                <div id="vds-cost-breakdown" class="space-y-2 text-gray-800">
+                    <!-- VDS breakdown will be inserted here by JavaScript -->
+                </div>
+                <hr class="border-t-2 border-teal-300 my-4">
+                <div class="flex justify-between items-center text-xl font-bold">
+                    <span>VDS Services Subtotal:</span>
+                    <span id="vdsSubtotalCost" class="text-teal-800">Rs. 0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Section -->
+        <div id="checkout-section" class="page-section">
+            <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-200 shadow-lg w-full">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Your Order Summary</h2>
+
+                <div id="checkout-items" class="space-y-4">
+                    <!-- Checkout items will be dynamically added here -->
+                </div>
+
+                <hr class="border-t-2 border-indigo-300 my-6">
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xl font-bold text-indigo-800">
+                        <span>Email Services Subtotal:</span>
+                        <span id="checkoutEmailSubtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xl font-bold text-indigo-800">
+                        <span>VDS Services Subtotal:</span>
+                        <span id="checkoutVdsSubtotal">Rs. 0.00</span>
+                    </div>
+                    <hr class="border-t-2 border-indigo-300">
+                    <div class="flex justify-between items-center text-3xl font-bold text-indigo-900">
+                        <span>Grand Total:</span>
+                        <span id="checkoutGrandTotal">Rs. 0.00</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button onclick="toggleSection('email-services-section')"
+                        class="px-6 py-3 rounded-full text-white font-semibold transition-all duration-300 bg-gray-500 hover:bg-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-300 shadow-lg">
+                        Go Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tariffs based on the provided data
+        const tariffs = {
+            email: {
+                webSpaced: {
+                    50: 240,
+                    100: 475,
+                    200: 850,
+                    500: 1720,
+                    1000: 2900,
+                    2000: 4300,
+                    3000: 5830,
+                    4000: 8105,
+                    5000: 12245,
+                    6000: 15360,
+                    8000: 15300,
+                    10000: 17300,
+                    20000: 35800,
+                    32000: 57300,
+                    50000: 83600
+                },
+                bulkSpace: {
+                    100000: 17915,
+                    150000: 26870,
+                    200000: 35830,
+                    250000: 44790,
+                    300000: 53750,
+                    350000: 62705,
+                    400000: 71665,
+                    500000: 89580,
+                    550000: 98535,
+                    580000: 103915,
+                    1000000: 179160,
+                    2000000: 358320,
+                    3000000: 537480,
+                    4000000: 716635,
+                    5000000: 895795,
+                    6000000: 1074955,
+                    8000000: 1433270
+                },
+                networkEdition: {
+                    oneTime: 5200,
+                    perYear: 1500
+                }
+            },
+            vds: {
+                config: {
+                    1: {
+                        name: '1 Core / 1 GB RAM',
+                        price: 1200
+                    },
+                    2: {
+                        name: '2 Cores / 2 GB RAM',
+                        price: 2000
+                    },
+                    4: {
+                        name: '4 Cores / 4 GB RAM',
+                        price: 4500
+                    },
+                    8: {
+                        name: '8 Cores / 8 GB RAM',
+                        price: 8500
+                    }
+                },
+                storage: {
+                    50: {
+                        name: '50 GB',
+                        price: 1000
+                    },
+                    100: {
+                        name: '100 GB',
+                        price: 1800
+                    },
+                    250: {
+                        name: '250 GB',
+                        price: 4000
+                    },
+                    500: {
+                        name: '500 GB',
+                        price: 7500
+                    }
+                },
+                addons: {
+                    backup: 500,
+                    support: 1000
+                },
+                monitoring: 1000
+            },
+            linux: {
+                100: 3000,
+                200: 4800,
+                400: 7700,
+                600: 9200,
+                800: 11000,
+                1000: 12500,
+                2000: 22400,
+                4000: 40300,
+                6000: 54500,
+                8000: 65300,
+                10000: 77500,
+                20000: 147300
+            },
+            windows: {
+                50: 2000,
+                100: 3200,
+                200: 5200,
+                300: 6200,
+                400: 6500,
+                500: 7400,
+                600: 8000,
+                700: 8400,
+                800: 9000,
+                900: 9800,
+                1000: 10200,
+                2000: 18500,
+                3000: 26300,
+                4000: 33300,
+                5000: 40000,
+                10000: 75000,
+                15000: 106900,
+                20000: 135500
+            }
+        };
+
+        let currentSection = 'email-services-section';
+        let currentVdsSubSection = null;
+        let emailSubtotal = 0;
+        let vdsSubtotal = 0;
+        let checkoutItems = {
+            email: [],
+            vds: []
+        };
+
+        function calculateCost() {
+            // Check which main section is currently active
+            if (document.getElementById('email-services-section').classList.contains('active')) {
+                calculateEmailCost();
+            } else if (document.getElementById('vds-services-section').classList.contains('active')) {
+                calculateVdsCost();
+            }
+        }
+
+        function calculateEmailCost() {
+            let totalCost = 0;
+            checkoutItems.email = [];
+            const breakdown = document.getElementById('email-cost-breakdown');
+            breakdown.innerHTML = '';
+
+            const webSpacedChecked = document.querySelector('input[name="webSpaced"]:checked');
+            if (webSpacedChecked) {
+                const webSpacedValue = parseFloat(webSpacedChecked.value);
+                const webSpacedCost = tariffs.email.webSpaced[webSpacedValue];
+                if (webSpacedCost) {
+                    totalCost += webSpacedCost;
+                    const label = document.querySelector(`label[for="${webSpacedChecked.id}"] .text-sm`);
+                    const serviceName = `Web-Spaced Service (${label.textContent.trim()})`;
+                    checkoutItems.email.push({
+                        name: serviceName,
+                        price: webSpacedCost
+                    });
+                    breakdown.innerHTML += `
+                        <div class="flex justify-between items-center text-lg">
+                            <span class="font-medium">${serviceName}:</span>
+                            <span class="font-semibold text-teal-600">Rs. ${webSpacedCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            const bulkSpaceChecked = document.querySelector('input[name="bulkSpace"]:checked');
+            if (bulkSpaceChecked) {
+                const bulkSpaceValue = parseFloat(bulkSpaceChecked.value);
+                const bulkSpaceCost = tariffs.email.bulkSpace[bulkSpaceValue];
+                if (bulkSpaceCost) {
+                    totalCost += bulkSpaceCost;
+                    const label = document.querySelector(`label[for="${bulkSpaceChecked.id}"] .text-sm`);
+                    const serviceName = `Bulk Space per Domain (${label.textContent.trim()})`;
+                    checkoutItems.email.push({
+                        name: serviceName,
+                        price: bulkSpaceCost
+                    });
+                    breakdown.innerHTML += `
+                        <div class="flex justify-between items-center text-lg">
+                            <span class="font-medium">${serviceName}:</span>
+                            <span class="font-semibold text-teal-600">Rs. ${bulkSpaceCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (document.getElementById('licenseOneTime').checked) {
+                totalCost += tariffs.email.networkEdition.oneTime;
+                const serviceName = `Licence Charges (One Time)`;
+                checkoutItems.email.push({
+                    name: serviceName,
+                    price: tariffs.email.networkEdition.oneTime
+                });
+                breakdown.innerHTML += `
+                    <div class="flex justify-between items-center text-lg">
+                        <span class="font-medium">${serviceName}:</span>
+                        <span class="font-semibold text-teal-600">Rs. ${tariffs.email.networkEdition.oneTime.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    </div>
+                `;
+            }
+            if (document.getElementById('licensePerYear').checked) {
+                totalCost += tariffs.email.networkEdition.perYear;
+                const serviceName = `Licence Charges (per year)`;
+                checkoutItems.email.push({
+                    name: serviceName,
+                    price: tariffs.email.networkEdition.perYear
+                });
+                breakdown.innerHTML += `
+                    <div class="flex justify-between items-center text-lg">
+                        <span class="font-medium">${serviceName}:</span>
+                        <span class="font-semibold text-teal-600">Rs. ${tariffs.email.networkEdition.perYear.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    </div>
+                `;
+            }
+
+            emailSubtotal = totalCost;
+            document.getElementById('emailSubtotalCost').textContent = `Rs. ${emailSubtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function calculateVdsCost() {
+            let totalCost = 0;
+            checkoutItems.vds = [];
+            const breakdown = document.getElementById('vds-cost-breakdown');
+            breakdown.innerHTML = '';
+
+            if (document.getElementById('vdsMonitoring').checked) {
+                totalCost += tariffs.vds.monitoring;
+                const serviceName = `Server Monitoring (Per Year)`;
+                checkoutItems.vds.push({
+                    name: serviceName,
+                    price: tariffs.vds.monitoring
+                });
+                breakdown.innerHTML += `
+                    <div class="flex justify-between items-center text-lg">
+                        <span class="font-medium">${serviceName}:</span>
+                        <span class="font-semibold text-teal-600">Rs. ${tariffs.vds.monitoring.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    </div>
+                `;
+            }
+
+            if (currentVdsSubSection === 'dedicated-vds-section') {
+                const vdsConfigChecked = document.querySelector('input[name="vdsConfig"]:checked');
+                if (vdsConfigChecked) {
+                    const vdsConfigValue = parseFloat(vdsConfigChecked.value);
+                    const configDetails = tariffs.vds.config[vdsConfigValue];
+                    if (configDetails) {
+                        totalCost += configDetails.price;
+                        const serviceName = `Dedicated VDS Plan: Configuration (${configDetails.name})`;
+                        checkoutItems.vds.push({
+                            name: serviceName,
+                            price: configDetails.price
+                        });
+                        breakdown.innerHTML += `
+                            <div class="flex justify-between items-center text-lg ml-4">
+                                <span class="font-medium">${serviceName}:</span>
+                                <span class="font-semibold text-teal-600">Rs. ${configDetails.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            </div>
+                        `;
+                    }
+                }
+
+                const vdsStorageChecked = document.querySelector('input[name="vdsStorage"]:checked');
+                if (vdsStorageChecked) {
+                    const vdsStorageValue = parseFloat(vdsStorageChecked.value);
+                    const storageDetails = tariffs.vds.storage[vdsStorageValue];
+                    if (storageDetails) {
+                        totalCost += storageDetails.price;
+                        const serviceName = `Dedicated VDS Plan: Storage (${storageDetails.name})`;
+                        checkoutItems.vds.push({
+                            name: serviceName,
+                            price: storageDetails.price
+                        });
+                        breakdown.innerHTML += `
+                            <div class="flex justify-between items-center text-lg ml-4">
+                                <span class="font-medium">${serviceName}:</span>
+                                <span class="font-semibold text-teal-600">Rs. ${storageDetails.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            </div>
+                        `;
+                    }
+                }
+
+                if (document.getElementById('vdsBackup').checked) {
+                    totalCost += tariffs.vds.addons.backup;
+                    const serviceName = `Dedicated VDS Add-on: Automated Daily Backups`;
+                    checkoutItems.vds.push({
+                        name: serviceName,
+                        price: tariffs.vds.addons.backup
+                    });
+                    breakdown.innerHTML += `
+                        <div class="flex justify-between items-center text-lg ml-4">
+                            <span class="font-medium">${serviceName}:</span>
+                            <span class="font-semibold text-teal-600">Rs. ${tariffs.vds.addons.backup.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                }
+                if (document.getElementById('vdsSupport').checked) {
+                    totalCost += tariffs.vds.addons.support;
+                    const serviceName = `Dedicated VDS Add-on: 24/7 Premium Support`;
+                    checkoutItems.vds.push({
+                        name: serviceName,
+                        price: tariffs.vds.addons.support
+                    });
+                    breakdown.innerHTML += `
+                        <div class="flex justify-between items-center text-lg ml-4">
+                            <span class="font-medium">${serviceName}:</span>
+                            <span class="font-semibold text-teal-600">Rs. ${tariffs.vds.addons.support.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                }
+            } else if (currentVdsSubSection === 'linux-webhosting-section') {
+                const planChecked = document.querySelector('input[name="linuxHostingPlan"]:checked');
+                if (planChecked) {
+                    const planValue = parseFloat(planChecked.value);
+                    const planCost = tariffs.linux[planValue];
+                    if (planCost) {
+                        totalCost += planCost;
+                        const label = document.querySelector(`label[for="${planChecked.id}"] .text-sm`);
+                        const serviceName = `Linux Shared Web Hosting: Plan (${label.textContent.trim()})`;
+                        checkoutItems.vds.push({
+                            name: serviceName,
+                            price: planCost
+                        });
+                        breakdown.innerHTML += `
+                            <div class="flex justify-between items-center text-lg ml-4">
+                                <span class="font-medium">${serviceName}:</span>
+                                <span class="font-semibold text-teal-600">Rs. ${planCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            </div>
+                        `;
+                    }
+                }
+            } else if (currentVdsSubSection === 'windows-webhosting-section') {
+                const planChecked = document.querySelector('input[name="windowsHostingPlan"]:checked');
+                if (planChecked) {
+                    const planValue = parseFloat(planChecked.value);
+                    const planCost = tariffs.windows[planValue];
+                    if (planCost) {
+                        totalCost += planCost;
+                        const label = document.querySelector(`label[for="${planChecked.id}"] .text-sm`);
+                        const serviceName = `Windows Shared Web Hosting: Plan (${label.textContent.trim()})`;
+                        checkoutItems.vds.push({
+                            name: serviceName,
+                            price: planCost
+                        });
+                        breakdown.innerHTML += `
+                            <div class="flex justify-between items-center text-lg ml-4">
+                                <span class="font-medium">${serviceName}:</span>
+                                <span class="font-semibold text-teal-600">Rs. ${planCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            </div>
+                        `;
+                    }
+                }
+            }
+
+            vdsSubtotal = totalCost;
+            document.getElementById('vdsSubtotalCost').textContent = `Rs. ${vdsSubtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function generateCheckoutSummary() {
+            const checkoutItemsDiv = document.getElementById('checkout-items');
+            checkoutItemsDiv.innerHTML = '';
+
+            let htmlContent = '';
+
+            if (checkoutItems.email.length > 0) {
+                htmlContent += `<h3 class="text-xl font-semibold text-gray-700 mb-2">Email Services</h3>`;
+                checkoutItems.email.forEach(item => {
+                    htmlContent += `
+                        <div class="flex justify-between items-center text-lg px-4 py-2 bg-white rounded-lg shadow-sm">
+                            <span class="font-medium text-gray-800">${item.name}</span>
+                            <span class="font-semibold text-cyan-600">Rs. ${item.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            if (checkoutItems.vds.length > 0) {
+                if (checkoutItems.email.length > 0) {
+                    htmlContent += `<hr class="border-t-2 border-indigo-200 my-4">`;
+                }
+                htmlContent += `<h3 class="text-xl font-semibold text-gray-700 mb-2">VDS Services</h3>`;
+                checkoutItems.vds.forEach(item => {
+                    htmlContent += `
+                        <div class="flex justify-between items-center text-lg px-4 py-2 bg-white rounded-lg shadow-sm">
+                            <span class="font-medium text-gray-800">${item.name}</span>
+                            <span class="font-semibold text-purple-600">Rs. ${item.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            if (checkoutItems.email.length === 0 && checkoutItems.vds.length === 0) {
+                htmlContent = `<p class="text-center text-gray-500 text-lg">Your cart is empty. Please select services to get an estimate.</p>`;
+            }
+
+            checkoutItemsDiv.innerHTML = htmlContent;
+
+            const grandTotal = emailSubtotal + vdsSubtotal;
+            document.getElementById('checkoutEmailSubtotal').textContent = `Rs. ${emailSubtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('checkoutVdsSubtotal').textContent = `Rs. ${vdsSubtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('checkoutGrandTotal').textContent = `Rs. ${grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function toggleSection(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            const targetSection = document.getElementById(sectionId);
+            const isActive = targetSection.classList.contains('active');
+
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            if (!isActive) {
+                targetSection.classList.add('active');
+            }
+
+            if (targetSection.id === 'vds-services-section') {
+                toggleVdsSubSection('vds-main-menu');
+            }
+            if (targetSection.id === 'checkout-section') {
+                generateCheckoutSummary();
+            } else {
+                calculateCost();
+            }
+        }
+
+        function toggleVdsSubSection(subSectionId) {
+            const subSections = document.querySelectorAll('#vds-services-section .sub-section');
+            subSections.forEach(sub => {
+                sub.classList.remove('active');
+            });
+            document.getElementById(subSectionId).classList.add('active');
+            currentVdsSubSection = subSectionId;
+
+            // Reset radio button selections when switching
+            const radioGroups = ['vdsConfig', 'vdsStorage', 'linuxHostingPlan', 'windowsHostingPlan'];
+            radioGroups.forEach(groupName => {
+                const checkedRadio = document.querySelector(`input[name="${groupName}"]:checked`);
+                if (checkedRadio) {
+                    checkedRadio.checked = false;
+                }
+            });
+
+            calculateCost();
+        }
+
+        window.onload = function () {
+            toggleSection('email-services-section');
+        };
+    </script>
+</body>
+
+</html>
